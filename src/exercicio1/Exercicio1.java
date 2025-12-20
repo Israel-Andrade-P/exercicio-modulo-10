@@ -2,9 +2,11 @@ package exercicio1;
 
 import java.util.Arrays;
 import java.util.Random;
+import java.util.Scanner;
 
 public class Exercicio1 {
     static void main() {
+        Scanner sc = new Scanner(System.in);
         int[] myArray = getArray(6);
         System.out.println("----VETOR FORA DE ORDEM----");
         Arrays.stream(myArray).forEach(num -> System.out.printf("%d ", num));
@@ -14,6 +16,21 @@ public class Exercicio1 {
         bubbleSort(myArray);
         System.out.println("----VETOR EM ORDERM----");
         Arrays.stream(myArray).forEach(num -> System.out.printf("%d ", num));
+
+        System.out.println();
+
+        System.out.print("Qual seu nome? ");
+        String nome = sc.nextLine();
+        char[] vogais = getVowels(nome.toCharArray());
+        if(vogais.length == 0) {
+            System.out.println("Seu nome não tem vogais");
+        }else {
+            System.out.println("Vogais: ");
+            for(char c : vogais) {
+                System.out.printf("%c ", c);
+            }
+        }
+
     }
 
     public static int[] getArray(int size) {
@@ -35,5 +52,15 @@ public class Exercicio1 {
                 }
             }
         }
+    }
+
+    public static char[] getVowels(char[] letters) {
+        StringBuilder sb = new StringBuilder();
+        for(char c : letters) {
+            if("aeiouAEIOU".indexOf(c) >= 0) {
+                sb.append(c);
+            }
+        }
+        return sb.toString().toCharArray();
     }
 }
